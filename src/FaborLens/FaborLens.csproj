@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <AssemblyName>FaborLens</AssemblyName>
+    <RootNamespace>FaborLens</RootNamespace>
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+
+    <!-- The release build overrides Version from the git tag (see scripts/build-release.ps1 at the top of the repository). -->
+    <Version>1.0.0</Version>
+    <Product>Fabor Lens</Product>
+    <AssemblyTitle>Fabor Lens</AssemblyTitle>
+    <Description>Translates the text in a selected area of the screen, in place.</Description>
+
+    <!-- Only English resources are needed; this keeps the installer smaller. -->
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Runs the on-device translator's models. -->
+    <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.20.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Shown by Program.ShowSplash while the app starts. -->
+    <!-- Link keeps the names the code asks for, whatever folder the files live in. -->
+    <Resource Include="Assets\splash.png" Link="splash.png" />
+    <Resource Include="Assets\splash-light.png" Link="splash-light.png" />
+    <!-- Lets the test project reach the internal classes. -->
+    <InternalsVisibleTo Include="FaborLens.Tests" />
+  </ItemGroup>
+</Project>
